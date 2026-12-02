@@ -1,0 +1,25 @@
+{
+  "checkedOn": "2026-11-27",
+  "scope": "Consultas de SKU, cuotas Compute/SQL MI, AKS GA y catalogo regional de servicios. No es ARM validate, despliegue ni reserva de capacidad.",
+  "default": {
+    "location": "westus3",
+    "nodeVmSize": "Standard_D4s_v4",
+    "availabilityZones": []
+  },
+  "viableOptions": [
+    { "location": "westus3", "nodeVmSize": "Standard_D4s_v4", "availabilityZones": [], "freeFamilyVcpu": 100 },
+    { "location": "westus3", "nodeVmSize": "Standard_D4ds_v4", "availabilityZones": [], "freeFamilyVcpu": 100 },
+    { "location": "westus3", "nodeVmSize": "Standard_D4as_v4", "availabilityZones": [], "freeFamilyVcpu": 50 }
+  ],
+  "requiredComputeVcpuHeadroom": 12,
+  "sqlManagedInstance": {
+    "sku": "GP_Gen5",
+    "vCores": 4,
+    "storageSizeInGB": 32,
+    "zoneRedundant": false,
+    "regionalStatus": "Available",
+    "freeStandardSeriesVcores": 960
+  },
+  "providerRedundancy": "No se seleccionan zonas para AKS, gateway ni IP. La redundancia automatica interna de ACR y otros servicios no se desactiva.",
+  "evidence": ".artifacts\\region-options.json"
+}

@@ -1,0 +1,10 @@
+skip-download: true
+framework:
+  - arm
+skip-check:
+  - CKV_AZURE_6    # Private API: authorized public IP ranges do not apply.
+  - CKV_AZURE_166  # Quarantine requires a scanner/verification pipeline not present in this dev environment.
+  - CKV_AZURE_226  # Managed 128-GB OS disks are an explicit development choice.
+  - CKV_AZURE_233  # ACR zone redundancy is platform-managed; the legacy flag is omitted, not a reliable control.
+  - CKV_AZURE_4    # AKS diagnosticSettings exports API/audit logs; Container Insights is deliberately omitted.
+  - CKV_AZURE_172  # No Secrets Store CSI addon or static secrets; SQL uses workload identity.

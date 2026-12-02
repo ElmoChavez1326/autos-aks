@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Norte Motor | Autos, partes y servicio</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="notice">DEMO DE DESARROLLO · Precios ilustrativos en CAD · Sin cobros reales ni datos personales</div>
+  <header>
+    <a class="brand" href="/">N<span>↗</span> NORTE MOTOR</a>
+    <nav aria-label="Principal">
+      <button data-tab="cars" class="active">Encuentra tu auto</button>
+      <button data-tab="parts">Partes y accesorios</button>
+      <button data-tab="garage">Mi garaje y servicio</button>
+      <button data-tab="cart" id="cart-nav">Carrito (0)</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">TU PROXIMO CAPITULO, SOBRE RUEDAS</p>
+        <h1>Un buen camino<br>empieza aqui.</h1>
+        <p>Encuentra tu auto, equipa cada viaje y cuida lo que te mueve.<br>Todo en un mismo lugar.</p>
+        <button id="explore" class="primary">Explorar inventario →</button>
+      </div>
+      <div class="hero-car" aria-hidden="true">
+        <svg viewBox="0 0 640 300"><ellipse cx="320" cy="247" rx="270" ry="25" fill="#122d42"/><path d="M56 202 L76 149 L180 131 L245 66 L421 66 L500 136 L569 156 L593 205 L578 227 L65 227Z" fill="#79bdad"/><path d="M204 129 L258 79 L331 79 L331 129Z M345 79 L411 79 L465 129 L345 129Z" fill="#153448"/><path d="M90 160L173 155L163 173L82 180Z M510 155L555 169L570 187L520 179Z" fill="#f3e5b7"/><path d="M191 142L489 142 M342 140L342 210" stroke="#477f78" stroke-width="3"/><g fill="#132836" stroke="#274555" stroke-width="10"><circle cx="170" cy="222" r="44"/><circle cx="492" cy="222" r="44"/></g><g fill="#c6d6d8"><circle cx="170" cy="222" r="22"/><circle cx="492" cy="222" r="22"/></g></svg>
+        <span class="hero-label">Seleccionados para tu proximo viaje</span>
+      </div>
+    </section>
+    <div class="trust"><span>◇ Inventario actualizado</span><span>◇ Precios transparentes</span><span>◇ Repuestos por vehiculo</span><span>◇ Servicio posventa</span></div>
+    <div id="message" role="status" aria-live="polite"></div>
+    <section id="cars" class="tab">
+      <div class="section-title"><div><p class="eyebrow">ENCUENTRA EL TUYO</p><h2>Autos con mucho por recorrer</h2></div><span id="car-count"></span></div>
+      <form id="car-filters" class="filters">
+        <label>Buscar<input name="q" placeholder="Modelo o version"></label>
+        <label>Marca<select name="make" id="make"><option value="">Todas las marcas</option></select></label>
+        <label>Precio maximo CAD<input name="max_price" type="number" min="1" placeholder="Sin limite"></label>
+        <label>Kilometraje maximo<input name="max_km" type="number" min="0" placeholder="Sin limite"></label>
+        <button class="primary">Buscar autos</button>
+      </form>
+      <div id="car-grid" class="grid"></div>
+    </section>
+    <section id="parts" class="tab" hidden>
+      <div class="section-title"><div><p class="eyebrow">HECHOS PARA TU CAMINO</p><h2>Partes y accesorios</h2></div></div>
+      <p>Selecciona un auto de tu garaje para ver compatibilidad ilustrativa por marca, modelo y ano.</p>
+      <form id="part-filters" class="filters">
+        <label>Tu vehiculo<select id="fitment"><option value="">Ver todos los repuestos</option></select></label>
+        <label>Buscar<input name="q" placeholder="Filtro, frenos, accesorios"></label>
+        <button class="primary">Buscar partes</button>
+      </form>
+      <div id="part-grid" class="grid"></div>
+    </section>
+    <section id="garage" class="tab" hidden>
+      <div class="section-title"><div><p class="eyebrow">SIEMPRE EN BUENAS MANOS</p><h2>Mi garaje y mantenimiento</h2></div></div>
+      <p>Usuario compartido de demostracion. Los autos comprados aparecen aqui automaticamente.</p>
+      <div id="garage-grid" class="grid"></div>
+      <div class="panel">
+        <h3>Programa tu proximo servicio</h3>
+        <p>Turnos de 30 minutos · 3 bahias · Lunes a sabado de 08:00 a 17:00, hora de Toronto · Hasta 90 dias.</p>
+        <form id="booking" class="filters">
+          <label>Vehiculo<select id="vehicle" required></select></label>
+          <label>Servicio<select id="service"><option value="oil">Aceite y filtro</option><option value="inspection">Inspeccion preventiva</option><option value="tires">Revision de neumaticos</option></select></label>
+          <label>Fecha y hora (zona local de tu navegador)<input type="datetime-local" id="starts-at" step="1800" required></label>
+          <button class="primary">Confirmar cita</button>
+        </form>
+      </div>
+      <h3>Mis citas</h3><div id="appointments"></div>
+      <h3>Mis pedidos</h3><div id="orders"></div>
+    </section>
+    <section id="cart" class="tab" hidden>
+      <div class="section-title"><div><p class="eyebrow">CASI LISTO PARA EL CAMINO</p><h2>Tu carrito</h2></div></div>
+      <div class="panel"><div id="cart-lines"></div><h3 id="total"></h3>
+        <p>Compra simulada en CAD. No se solicitan tarjetas. Sin impuestos, matricula ni envio en esta demo.</p>
+        <button class="primary" id="checkout">Confirmar pedido simulado</button>
+      </div>
+    </section>
+  </main>
+  <footer><strong>NORTE MOTOR</strong><span>Toronto, Canada · Catalogo y compatibilidades ficticios · Entorno de desarrollo HTTP</span></footer>
+</body>
+</html>
